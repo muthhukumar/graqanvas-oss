@@ -1,0 +1,68 @@
+rules_version = '2';
+
+// graqanvas: single-user canvas. Everything lives under users/{uid}/ and only that signed-in user
+// can read or write it. Cards and edges get light validation so a buggy client can't write junk.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validCard() {
+      let c = request.resource.data;
+      return c.text is string && c.text.size() <= 20000
+        && c.x is number && c.y is number
+        && c.w is number && c.w > 0 && c.w <= 4000
+        && c.color is int && c.color >= 0 && c.color < 16
+        // v2 fields are optional so older clients keep working.
+        && (!('parentId' in c) || c.parentId == null || c.parentId is string)
+        && (!('role' in c) || c.role in ['note', 'question', 'insight', 'action'])
+        && (!('pinnedMass' in c) || (c.pinnedMass is int && c.pinnedMass >= 0 && c.pinnedMass <= 2))
+        && (!('folded' in c) || c.folded is bool)
+        && (!('done' in c) || c.done is bool)
+        && (!('status' in c) || c.status in ['active', 'resolved', 'parked'])
+        && (!('body' in c) || c.body == null || (c.body is string && c.body.size() <= 100000));
+    }
+
+    function validEdge() {
+      let e = request.resource.data;
+      return e.from is string && e.to is string && e.from != e.to
+        && (!('kind' in e) || e.kind in ['flows', 'supports', 'conflicts', 'associates'])
+        && (!('weight' in e) || (e.weight is int && e.weight >= 1 && e.weight <= 3))
+        && (!('label' in e) || e.label == null || (e.label is string && e.label.size() <= 20));
+    }
+
+    function validSnapshot() {
+      let s = request.resource.data;
+      return s.createdAt is int && s.graphBlob is string && s.graphBlob.size() <= 900000;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /cards/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validCard();
+      }
+      match /edges/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validEdge();
+      }
+      match /snapshots/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validSnapshot();
+      }
+      match /meta/{id} {
+        allow read, write: if isOwner(uid);
+      }
+      // Edits made by agents through the Canvas MCP server (mcp/), with the before/after state for undo.
+      match /agentLog/{id} {
+        allow read, write: if isOwner(uid);
+        match /items/{n} {
+          allow read, write: if isOwner(uid);
+        }
+      }
+    }
+  }
+}

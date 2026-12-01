@@ -1,0 +1,29 @@
+{
+  "name": "canvas-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server that lets an agent read, build and restructure a Canvas map, with an undoable agent log",
+  "type": "module",
+  "bin": {
+    "canvas-mcp": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/*.test.js",
+    "serve": "node dist/cli.js serve",
+    "login": "node dist/cli.js login",
+    "check": "node dist/cli.js check",
+    "smoke": "node dist/cli.js smoke"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2"
+  }
+}

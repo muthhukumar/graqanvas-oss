@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Canvas: three stones (cards) on a contour field, joined by a curved arrow; the target stone is lichen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#16DCE4DA" android:strokeWidth="1.2" android:pathData="M18,40 C34,34 44,46 60,40 S84,32 92,38" />
+    <path android:strokeColor="#16DCE4DA" android:strokeWidth="1.2" android:pathData="M18,72 C34,66 46,78 62,72 S84,64 92,70" />
+    <path android:strokeColor="#85827B" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M44,45 C54,45 52,56 62,56" />
+    <path android:strokeColor="#85827B" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M44,67 C54,67 52,58 62,58" />
+    <path android:fillColor="#85827B" android:pathData="M66,57 L61,54 L61,60 Z" />
+    <path android:fillColor="#8F8B83" android:pathData="M28,40 h14 a4.5,4.5 0 0 1 0,9 h-14 a4.5,4.5 0 0 1 0,-9 Z" />
+    <path android:fillColor="#6B6862" android:pathData="M26,62 h16 a5,5 0 0 1 0,10 h-16 a5,5 0 0 1 0,-10 Z" />
+    <path android:fillColor="#A7CD9A" android:pathData="M71,51.5 h11 a5.5,5.5 0 0 1 0,11 h-11 a5.5,5.5 0 0 1 0,-11 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.18" android:pathData="M72,53.5 h6 v1.3 h-6 Z" />
+</vector>

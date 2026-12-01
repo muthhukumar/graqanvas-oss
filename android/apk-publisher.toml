@@ -1,0 +1,9 @@
+# APK Publisher configuration for graqanvas
+[project]
+path = "."
+type = "native"
+module = "app"
+variant = "release"
+
+[server]
+url = "http://localhost:8095"
